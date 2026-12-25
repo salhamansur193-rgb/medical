@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+    <head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>My Profile | SIRTE MEDICAL</title>
+        <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+    </head>
+    <body>
+        <header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+        <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+                <li><a href="{{ url_for('medical_records') }}">Medical Records</a></li>
+                <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+            </ul>
+
+        <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+    </nav>
+</header>
+        <main class="form-page">
+        <section class="form-card">
+            <a class="back-link" href="{{ url_for('dashboard') }}">← Home</a>
+            <h1>My Profile</h1><p class="muted">Update your contact information.</p>
+            {% with messages=get_flashed_messages() %}{% for m in messages %}
+            <div class="flash-message">{{ m }}</div>{% endfor %}{% endwith %}
+            <form method="post" class="stack-form">
+                <label>Full Name<input name="full_name" value="{{ patient.get('name',user.get('full_name',user.get('username',''))) }}" required>
+                </label>
+                <label>Email Address<input value="{{ user.get('email','') }}" disabled></label>
+                <label>Phone Number<input name="phone" value="{{ patient.get('phone','') }}" required></label>
+                <button class="primary-button">Save Changes</button></form></section></main></body></html>
