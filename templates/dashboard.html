@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Home | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+                <li><a href="{{ url_for('medical_records') }}">Medical Records</a></li>
+                <li><a href="{{ url_for('patient_profile') }}">My Profile</a></li>
+                <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+        </nav>
+    </header>
+
+    <section class="dashboard-container">
+
+        <div class="dashboard-welcome">
+
+            <h1>Welcome, {{ username }}!</h1>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for message in messages %}
+                            <div class="flash-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <p>
+                Welcome to your patient dashboard.
+                Manage your medical appointments easily.
+            </p>
+
+        </div>
+
+        <div class="dashboard-cards">
+
+            <!-- My Appointments Card -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">📅</div>
+
+                <h2>My Appointments</h2>
+
+                <p>
+                    View your medical appointments
+                    and check their status.
+                </p>
+
+                <a href="{{ url_for('patient_appointments') }}">
+                    View Appointments
+                </a>
+
+            </div>
+
+            <!-- Doctors Card -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">🩺</div>
+
+                <h2>Our Doctors</h2>
+
+                <p>
+                    Explore our doctors
+                    and their specialties.
+                </p>
+
+                <a href="{{ url_for('doctors') }}">
+                    View Doctors
+                </a>
+
+            </div>
+
+            <!-- Booking Card -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">✚</div>
+
+                <h2>Book Appointment</h2>
+
+                <p>
+                    Request a new medical appointment.
+                </p>
+
+                <a href="{{ url_for('booking') }}">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
