@@ -1,0 +1,78 @@
+[
+    {
+        "id": 1,
+        "name": "Dr. Ahmed Ali",
+        "specialty": "Cardiology",
+        "experience": 12,
+        "working_days": [
+            "Sunday",
+            "Tuesday",
+            "Thursday"
+        ],
+        "working_hours": "09:00 AM - 02:00 PM",
+        "available": true
+    },
+    {
+        "id": 2,
+        "name": "Dr. Sara Mohamed",
+        "specialty": "Pediatrics",
+        "experience": 8,
+        "working_days": [
+            "Monday",
+            "Wednesday"
+        ],
+        "working_hours": "10:00 AM - 03:00 PM",
+        "available": true
+    },
+    {
+        "id": 3,
+        "name": "Dr. Omar Khaled",
+        "specialty": "Dentistry",
+        "experience": 10,
+        "working_days": [
+            "Sunday",
+            "Wednesday"
+        ],
+        "working_hours": "09:00 AM - 01:00 PM",
+        "available": true
+    },
+    {
+        "id": 4,
+        "name": "Dr. Mona Khalifa",
+        "specialty": "Ophthalmology",
+        "experience": 9,
+        "working_days": [
+            "Monday",
+            "Wednesday",
+            "Thursday"
+        ],
+        "working_hours": "09:00 AM - 02:00 PM",
+        "available": true
+    },
+    {
+        "id": 5,
+        "name": "Dr. Khaled Omar",
+        "specialty": "Orthopedics",
+        "experience": 15,
+        "working_days": [
+            "Sunday",
+            "Tuesday",
+            "Thursday"
+        ],
+        "working_hours": "10:00 AM - 03:00 PM",
+        "available": true
+    },
+    {
+        "id": 6,
+        "name": "Dr. Lina Salem",
+        "specialty": "Dermatology",
+        "experience": 7,
+        "working_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+        ],
+        "working_hours": "09:00 AM - 01:00 PM",
+        "available": true
+    }
+]
