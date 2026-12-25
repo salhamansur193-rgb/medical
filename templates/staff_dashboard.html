@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Staff Home | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('staff_dashboard') }}" class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo">
+            <span class="logo">SIRTE MEDICAL</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('staff_dashboard') }}">Home</a></li>
+            <li><a href="{{ url_for('staff_appointments') }}">Appointments</a></li>
+            <li><a href="{{ url_for('admin_patients') }}">Patients</a></li>
+            <li><a href="{{ url_for('admin_accounts') }}">Manage Accounts</a></li>
+        <li><a href="{{ url_for('staff_reports') }}">Reports</a></li><li><a href="{{ url_for('medical_records') }}">Medical Records</a></li></ul>
+        <div class="nav-buttons"><a href="{{ url_for('logout') }}" class="nav-button">Logout</a></div>
+    </nav>
+</header>
+<section class="feature-page"><div class="stats-grid"><div class="stat-card"><span>Patients</span><strong>{{ stats.patients }}</strong></div><div class="stat-card"><span>Doctors</span><strong>{{ stats.doctors }}</strong></div><div class="stat-card"><span>Appointments</span><strong>{{ stats.appointments }}</strong></div><div class="stat-card"><span>Pending Requests</span><strong>{{ stats.pending }}</strong></div></div></section>
+<section class="dashboard-container">
+    <div class="dashboard-welcome">
+        <h1>Welcome, {{ username }}!</h1>
+        <p>Hospital Staff Home</p>
+        <p>Manage hospital accounts, view appointments, and manage patient records.</p>
+    </div>
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <div class="dashboard-card-icon">📅</div>
+            <h2>Appointments</h2>
+            <p>View the hospital appointment schedule. Doctors handle appointment decisions.</p>
+            <a href="{{ url_for('staff_appointments') }}">View Appointments</a>
+        </div>
+        <div class="dashboard-card">
+            <div class="dashboard-card-icon">🔎</div>
+            <h2>Patient Search</h2>
+            <p>Search registered patients by name, phone number, or email.</p>
+            <a href="{{ url_for('staff_patients') }}">Search Patients</a>
+        </div>
+        <div class="dashboard-card">
+            <div class="dashboard-card-icon">👩‍⚕️</div>
+            <h2>Manage Hospital Accounts</h2>
+            <p>Create doctor and staff accounts and provide their unique login codes.</p>
+            <a href="{{ url_for('admin_accounts') }}">Manage Accounts</a>
+        </div>
+        <div class="dashboard-card">
+            <div class="dashboard-card-icon">🗂️</div>
+            <h2>Patient Records</h2>
+            <p>Search and manage registered patient records.</p>
+            <a href="{{ url_for('admin_patients') }}">View Patient Records</a>
+        </div>
+    <div class="dashboard-card"><div class="dashboard-card-icon">📊</div><h2>Hospital Reports</h2><p>Review appointment statistics and payment totals.</p><a href="{{ url_for('staff_reports') }}">View Reports</a></div><div class="dashboard-card"><div class="dashboard-card-icon">🩺</div><h2>Medical Records</h2><p>Access clinical records saved by doctors.</p><a href="{{ url_for('medical_records') }}">View Medical Records</a></div>
+    </div>
+</section>
+<footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+</body>
+</html>
