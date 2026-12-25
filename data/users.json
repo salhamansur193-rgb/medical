@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "username": "staff",
+        "email": "staff@sirtemedical.com",
+        "password": "admin123",
+        "role": "staff",
+        "full_name": "Hospital Staff",
+        "login_code": "STF0001"
+    }
+]
