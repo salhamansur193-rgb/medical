@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>
+    {{ 'Edit' if editing|default(false) else 'Add' }} Medical Record | SIRTE MEDICAL
+</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+<a href="{{ url_for('doctor_dashboard') }}" class="logo-container">
+    <img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo">
+    <span class="logo">SIRTE MEDICAL</span></a>
+<ul class="nav-links">
+    <li><a href="{{ url_for('doctor_dashboard') }}">Home</a></li>
+    <li><a href="{{ url_for('medical_records') }}">Medical Records</a></li>
+    <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+</ul>
+<div class="nav-buttons">
+    <a href="{{ url_for('logout') }}" class="nav-button">Logout</a>
+</div>
+</nav></header>
+<main class="form-page">
+    <section class="form-card">
+<a href="{{ url_for('doctor_dashboard') }}" class="back-link">← Home</a>
+
+<h1>{{ 'Edit Medical Record' if editing|default(false) else 'Add Medical Record' }}</h1>
+
+<p class="muted">Patient: 
+    <b>{{ patient.get('name','Unknown') }}</b> · Appointment #{{ appointment.get('id','') }}</p>
+{% with messages=get_flashed_messages() %}
+{% for m in messages %}
+<div class="flash-message">{{ m }}</div>{% endfor %}{% endwith %}
+<form method="post" class="stack-form">
+<label>Diagnosis<input name="diagnosis" required maxlength="500" placeholder="Enter diagnosis" value="{{ record.get('diagnosis','') if record else '' }}"></label>
+<label>Doctor's Notes<textarea name="notes" rows="4" placeholder="Clinical notes and observations">{{ record.get('notes','') if record else '' }}</textarea></label>
+<label>Prescription<textarea name="prescription" rows="4" placeholder="Medication and instructions">{{ record.get('prescription','') if record else '' }}</textarea></label>
+<button class="primary-button" type="submit">{{ 'Update Medical Record' if editing|default(false) else 'Save Medical Record' }}</button>
+</form></section></main>
+<footer>© 2026 SIRTE MEDICAL. All Rights Reserved.</footer>
+</body></html>
