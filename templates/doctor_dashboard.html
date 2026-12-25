@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Home | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><nav class="navbar">
+    <a href="{{ url_for('doctor_dashboard') }}" class="logo-container"><img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo"><span class="logo">SIRTE MEDICAL</span></a>
+    <ul class="nav-links"><li><a href="{{ url_for('doctor_dashboard') }}">Home</a></li><li><a href="#doctor-appointments">My Appointments</a></li><li><a href="{{ url_for('medical_records') }}">Medical Records</a></li><li><a href="{{ url_for('notifications') }}">Notifications</a></li></ul>
+    <div class="nav-buttons"><a href="{{ url_for('logout') }}" class="nav-button">Logout</a></div>
+</nav></header>
+<main class="doctor-dashboard-page">
+    <section class="dashboard-welcome doctor-welcome">
+        <h1>Welcome, {{ doctor.name }}!</h1>
+        <p>Your personal medical dashboard</p>
+    </section>
+
+    <section class="doctor-profile-panel">
+        <div><span class="doctor-panel-label">Specialty</span><strong>{{ doctor.specialty }}</strong></div>
+        <div><span class="doctor-panel-label">Experience</span><strong>{{ doctor.experience }} years</strong></div>
+        <div><span class="doctor-panel-label">Working Days</span><strong>{{ doctor.working_days|join(', ') }}</strong></div>
+        <div><span class="doctor-panel-label">Working Hours</span><strong>{{ doctor.working_hours }}</strong></div>
+    </section>
+
+    <section class="doctor-stats-grid">
+        <div class="doctor-stat-card"><span>Total Appointments</span><strong>{{ appointment_counts.total }}</strong></div>
+        <div class="doctor-stat-card pending-stat"><span>Pending Requests</span><strong>{{ appointment_counts.pending }}</strong></div>
+        <div class="doctor-stat-card accepted-stat"><span>Accepted</span><strong>{{ appointment_counts.accepted }}</strong></div>
+        <div class="doctor-stat-card rejected-stat"><span>Rejected</span><strong>{{ appointment_counts.rejected }}</strong></div>
+    </section>
+
+    <section class="appointments-container doctor-appointments-section" id="doctor-appointments">
+        <div class="doctor-section-heading"><div><h2>Your Appointments</h2><p>Review requests and decide whether to accept or reject them.</p></div></div>
+        {% with messages = get_flashed_messages() %}{% if messages %}<div class="flash-container">{% for message in messages %}<div class="flash-message">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+        <div class="appointments-table-wrapper">
+            <table class="appointments-table doctor-appointments-table">
+                <thead><tr><th>Appointment ID</th><th>Patient</th><th>Phone</th><th>Department</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Payment</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.appointment_code or ('APT-' ~ appointment.id) }}</td><td>{{ appointment.patient_name }}</td><td>{{ appointment.patient_phone or '—' }}</td>
+                        <td>{{ appointment.department_name }}</td><td>{{ appointment.date }}</td><td>{{ appointment.time }}</td><td>{{ appointment.reason }}</td>
+                        <td><span class="doctor-status status-{{ appointment.status|lower }}">{{ appointment.status }}</span></td><td>{{ appointment.payment_status or 'Unpaid' }}</td>
+                        <td>{% if appointment.status == 'Pending' %}
+                            <form method="POST" action="{{ url_for('doctor_appointment_action', appointment_id=appointment.id) }}" class="doctor-action-form">
+                                <button type="submit" name="action" value="accept" class="action-btn accept-btn">Accept</button>
+                                <button type="submit" name="action" value="reject" class="action-btn cancel-btn">Reject</button>
+                            </form>
+                        {% elif appointment.status == 'Accepted' %}{% set existing_record = appointment.medical_record_id if appointment.medical_record_id is defined else none %}<a class="primary-button add-record-button" href="{{ url_for('add_medical_record', appointment_id=appointment.id) }}">Add Record</a>{% else %}<span class="processed-label">Processed</span>{% endif %}
+                        {% if appointment.reschedule_request and appointment.reschedule_request.status == 'Requested' %}<div class="reschedule-review"><small>New time requested: {{ appointment.reschedule_request.date }} · {{ appointment.reschedule_request.time }}</small><form method="POST" action="{{ url_for('doctor_reschedule_action', appointment_id=appointment.id) }}"><button class="action-btn accept-btn" name="action" value="approve">Approve</button><button class="action-btn cancel-btn" name="action" value="reject">Reject</button></form></div>{% endif %}</td>
+                    </tr>
+                {% else %}<tr><td colspan="10" class="doctor-empty-cell">No appointments assigned to you yet.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+</body></html>
