@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "Cardiology",
+        "description": "Diagnosis and treatment of heart diseases",
+        "icon": "heart-pulse",
+        "image": "cardiology.jpg",
+        "available": true
+    },
+    {
+        "id": 2,
+        "name": "Pediatrics",
+        "description": "Medical care for infants and children",
+        "icon": "baby",
+        "image": "pediatrics.jpg",
+        "available": true
+    },
+    {
+        "id": 3,
+        "name": "Dentistry",
+        "description": "Dental care and oral health services",
+        "icon": "tooth",
+        "image": "dentistry.jpg",
+        "available": true
+    },
+    {
+        "id": 4,
+        "name": "Ophthalmology",
+        "description": "Eye examination and treatment",
+        "icon": "eye",
+        "image": "ophthalmology.jpg",
+        "available": true
+    },
+    {
+        "id": 5,
+        "name": "Orthopedics",
+        "description": "Treatment of bones and joint problems",
+        "icon": "bone",
+        "image": "orthopedics.jpg",
+        "available": true
+    },
+    {
+        "id": 6,
+        "name": "Dermatology",
+        "description": "Skin and hair care and treatment",
+        "icon": "activity",
+        "image": "dermatology.jpg",
+        "available": true
+    }
+]
