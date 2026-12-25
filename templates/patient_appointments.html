@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Appointments | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .appointments-container { max-width: 1200px; margin: 30px auto 70px; padding: 0 22px; }
+        .appointments-toolbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin: 0 0 18px; flex-wrap:wrap; }
+        .appointments-search { width:min(340px,100%); padding:12px 15px; border:1px solid #d8dee8; border-radius:10px; font:inherit; }
+        .appointments-table-wrap { overflow-x:auto; background:#fff; border:1px solid #e6eaf0; border-radius:14px; box-shadow:0 8px 24px rgba(20,35,55,.06); }
+        .appointments-table { width:100%; border-collapse:collapse; min-width:950px; }
+        .appointments-table th { background:#f4f7fb; color:#26364a; text-align:left; padding:15px 13px; font-size:13px; white-space:nowrap; }
+        .appointments-table td { padding:15px 13px; border-top:1px solid #edf0f4; color:#465366; font-size:14px; vertical-align:middle; }
+        .appointments-table tbody tr:hover { background:#fafcff; }
+        .appointment-code { font-weight:700; color:#173b63; white-space:nowrap; }
+        .status-pill { display:inline-block; padding:6px 10px; border-radius:30px; background:#eef2f7; color:#42536a; font-size:12px; font-weight:700; white-space:nowrap; }
+        .status-pill.accepted, .status-pill.paid { background:#e7f6ed; color:#207344; }
+        .status-pill.pending, .status-pill.unpaid, .status-pill.awaiting { background:#fff4dc; color:#936313; }
+        .status-pill.rejected, .status-pill.failed { background:#fdeaea; color:#a33232; }
+        .table-action { display:inline-block; padding:8px 11px; border-radius:8px; background:#173b63; color:#fff; text-decoration:none; font-size:12px; white-space:nowrap; }
+        .empty-search { display:none; text-align:center; padding:25px; color:#697789; }
+        .no-appointments { text-align:center; padding:40px 20px; }
+        .no-appointments h2 { margin-bottom:15px; }
+        .no-appointments p { margin-bottom:30px; }
+        .no-appointments .nav-button { display:inline-block; position:static; margin-top:10px; }
+        @media (max-width:650px) { .appointments-toolbar { align-items:stretch; } .appointments-search { width:100%; } }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+        <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+                <li><a href="{{ url_for('medical_records') }}">Medical Records</a></li>
+                <li><a href="{{ url_for('patient_profile') }}">My Profile</a></li>
+                <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+            </ul>
+
+        <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+    </nav>
+</header>
+
+
+<section class="page-heading">
+
+    <h1>My Appointments</h1>
+
+    <p>View your appointment requests and their status.</p>
+
+</section>
+
+
+<section class="appointments-container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message auto-dismiss-alert">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    {% if appointments %}
+        <div class="appointments-toolbar">
+            <div>
+                <h2 style="margin:0 0 5px;">Appointment History</h2>
+                <p style="margin:0;color:#718096;">Your bookings, appointment status and payment details.</p>
+            </div>
+            <input id="appointmentSearch" class="appointments-search" type="search" placeholder="Search by appointment number or doctor..." aria-label="Search appointments">
+        </div>
+
+        <div class="appointments-table-wrap">
+            <table class="appointments-table" id="appointmentsTable">
+                <thead>
+                    <tr>
+                        <th>Appointment No.</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date &amp; Time</th>
+                        <th>Appointment Status</th>
+                        <th>Payment</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr class="appointment-row">
+                        <td><span class="appointment-code">{{ appointment.appointment_code or ('APT-' ~ appointment.id) }}</span></td>
+                        <td>{{ appointment.doctor_name }}</td>
+                        <td>{{ appointment.department_name }}</td>
+                        <td>{{ appointment.date }}<br><small>{{ appointment.time }}</small></td>
+                        <td><span class="status-pill {{ (appointment.status or 'pending')|lower }}">{{ appointment.status or 'Pending' }}</span></td>
+                        <td>
+                            <span class="status-pill {{ (appointment.payment_status or 'unpaid')|lower }}">{{ appointment.payment_status or 'Unpaid' }}</span>
+                            <br><small>{{ appointment.payment_method or 'Not selected' }}</small>
+                        </td>
+                        <td>{{ appointment.payment_amount or 50 }} LYD</td>
+                        <td>
+                            {% if appointment.status == 'Pending' %}<form method="POST" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}"><button class="text-action" type="submit" onclick="return confirm('Cancel this appointment?')">Cancel</button></form>{% endif %}
+                            {% if appointment.status in ['Pending','Accepted'] %}<details class="reschedule-details"><summary>Request new time</summary><form method="POST" action="{{ url_for('request_reschedule', appointment_id=appointment.id) }}"><input type="date" name="new_date" required><input type="time" name="new_time" required><button class="table-action" type="submit">Send request</button></form></details>{% endif %}
+                            {% if (appointment.payment_method or '')|lower == 'online' and appointment.payment_status != 'Paid' %}
+                                <a class="table-action" href="{{ url_for('appointment_payment', appointment_id=appointment.id) }}">Pay Now</a>
+                            {% elif appointment.payment_reference %}
+                                <small>Receipt: {{ appointment.payment_reference }}</small>
+                            {% else %}
+                                <span style="color:#8994a3;">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div id="emptySearch" class="empty-search">No matching appointments found.</div>
+        </div>
+    {% else %}
+        <div class="no-appointments">
+            <h2>No Appointments Found</h2>
+            <p>You have not booked any appointments yet.</p>
+            <div><a href="{{ url_for('booking') }}" class="nav-button">Book Now</a></div>
+        </div>
+    {% endif %}
+</section>
+
+
+<footer>
+    <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+</footer>
+
+<script>
+const appointmentSearch = document.getElementById('appointmentSearch');
+if (appointmentSearch) {
+    appointmentSearch.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+        const rows = Array.from(document.querySelectorAll('#appointmentsTable tbody tr'));
+        let visible = 0;
+        rows.forEach(row => {
+            const match = row.innerText.toLowerCase().includes(query);
+            row.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        document.getElementById('emptySearch').style.display = visible ? 'none' : 'block';
+    });
+}
+</script>
+<script>document.querySelectorAll('.auto-dismiss-alert').forEach(function(alert){setTimeout(function(){alert.classList.add('alert-hidden');setTimeout(function(){alert.remove();},450);},5000);});</script>
+<style>.auto-dismiss-alert{transition:opacity .4s ease,transform .4s ease}.auto-dismiss-alert.alert-hidden{opacity:0;transform:translateY(-8px)}</style>
+</body>
+</html>
