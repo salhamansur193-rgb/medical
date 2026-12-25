@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Accounts | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .accounts-wrapper { max-width: 1050px; margin: 45px auto; padding: 0 20px; }
+        .account-form-card, .account-list-card { background: white; padding: 28px; border-radius: 12px; box-shadow: 0 5px 20px rgba(20, 65, 90, .07); margin-bottom: 28px; }
+        .account-form-card h2, .account-list-card h2 { margin-bottom: 18px; color: #17364d; }
+        .account-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 20px; }
+        .account-form label { display: block; margin-bottom: 7px; font-weight: bold; color: #40566a; }
+        .account-form input, .account-form select { width: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid #ccd8df; border-radius: 8px; background: #fff; color: #18334a; font: inherit; }
+        .account-form input:focus, .account-form select:focus { outline: none; border-color: #0786a5; box-shadow: 0 0 0 3px rgba(7,134,165,.12); }
+        .account-form button { border: 0; cursor: pointer; grid-column: 1 / -1; margin-top: 5px; }
+        .account-note-small { display: block; color: #718394; font-size: 12px; margin-top: 6px; }
+        .account-table { width: 100%; border-collapse: collapse; }
+        .account-table th, .account-table td { padding: 12px; border-bottom: 1px solid #e5edf1; text-align: left; }
+        .account-note { color: #718394; margin: 8px 0 18px; }
+        @media(max-width:650px) { .account-form { grid-template-columns: 1fr; } .account-table { font-size: 13px; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo">
+            <span class="logo">SIRTE MEDICAL</span>
+        </a>
+        <ul class="nav-links">
+                <li><a href="{{ url_for('admin') }}">Home</a></li>
+                <li><a href="{{ url_for('admin_appointments') }}">Appointments</a></li>
+                <li><a href="{{ url_for('admin_patients') }}">Patients</a></li>
+                <li><a href="{{ url_for('admin_accounts') }}">Hospital Accounts</a></li>
+            </ul>
+        <div class="nav-buttons"><a href="{{ url_for('logout') }}" class="nav-button">Logout</a></div>
+    </nav>
+</header>
+
+<section class="page-heading">
+    <h1>Manage Hospital Accounts</h1>
+    <p>Create login accounts for doctors and hospital staff.</p>
+</section>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}<div class="flash-message">{{ message }}</div>{% endfor %}
+    {% endif %}
+{% endwith %}
+
+<main class="accounts-wrapper">
+    <section class="account-form-card">
+        <h2>Create New Account</h2>
+        <p class="account-note">Create doctor and hospital staff accounts. Enter a unique code for each doctor; staff codes are generated automatically.</p>
+        <form method="POST" class="account-form">
+            <div>
+                <label for="account_type">Account Type</label>
+                <select name="account_type" id="account_type" required>
+                    <option value="staff">Hospital Staff</option>
+                    <option value="doctor">Doctor</option>
+                </select>
+            </div>
+            <div id="doctor-field" style="display:none;">
+                <label for="doctor_id">Doctor Profile</label>
+                <select name="doctor_id" id="doctor_id">
+                    <option value="">Select a doctor</option>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}">{{ doctor.name }} — {{ doctor.specialty }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div id="staff-name-field">
+                <label for="full_name">Staff Full Name</label>
+                <input type="text" name="full_name" id="full_name" placeholder="Enter staff full name">
+            </div>
+            <div id="doctor-code-field" style="display:none;">
+                <label for="doctor_login_code">Doctor Unique Number</label>
+                <input type="text" name="doctor_login_code" id="doctor_login_code" placeholder="Example: DOC1001">
+                <span class="account-note-small">This is the code the doctor will use to log in.</span>
+            </div>
+            <div id="staff-code-field">
+                <label for="staff_login_code">Staff Unique Number</label>
+                <input type="text" name="staff_login_code" id="staff_login_code" placeholder="Example: STF0001">
+                <span class="account-note-small">This is the code the staff member will use to log in.</span>
+            </div>
+            <div>
+                <label for="password">Temporary Password</label>
+                <input type="password" name="password" id="password" minlength="6" required>
+            </div>
+            <button type="submit" class="primary-button">Create Account</button>
+        </form>
+    </section>
+
+    <section class="account-list-card">
+        <h2>Existing Hospital Accounts</h2>
+        <table class="account-table">
+            <thead><tr><th>Name</th><th>Unique Login Code</th><th>Role</th></tr></thead>
+            <tbody>
+            {% for account in accounts %}
+                <tr>
+                    <td>{{ account.get('full_name', account.get('username')) }}</td>
+                    <td>{{ account.get('login_code', 'Not assigned') }}</td>
+                    <td>{{ 'Staff' if account.role == 'admin' else account.role|title }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">No hospital accounts created yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    
+</main>
+
+
+<div class="dashboard-return-wrap"><a class="dashboard-return-button" href="{{ url_for('staff_dashboard') }}">← Back to Home</a></div>
+<footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+<script>
+    const accountType = document.getElementById('account_type');
+    const doctorField = document.getElementById('doctor-field');
+    const staffNameField = document.getElementById('staff-name-field');
+    const doctorSelect = document.getElementById('doctor_id');
+    const staffName = document.getElementById('full_name');
+    const doctorCodeField = document.getElementById('doctor-code-field');
+    const doctorCode = document.getElementById('doctor_login_code');
+    const staffCodeField = document.getElementById('staff-code-field');
+    const staffCode = document.getElementById('staff_login_code');
+
+    function updateAccountFields() {
+        const isDoctor = accountType.value === 'doctor';
+        doctorField.style.display = isDoctor ? 'block' : 'none';
+        doctorCodeField.style.display = isDoctor ? 'block' : 'none';
+        staffCodeField.style.display = isDoctor ? 'none' : 'block';
+        staffNameField.style.display = isDoctor ? 'none' : 'block';
+        doctorSelect.required = isDoctor;
+        doctorCode.required = isDoctor;
+        staffCode.required = !isDoctor;
+        staffName.required = !isDoctor;
+    }
+    accountType.addEventListener('change', updateAccountFields);
+    updateAccountFields();
+</script>
+</body>
+</html>
