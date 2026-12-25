@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .departments-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 40px 8%;
+        }
+
+        .department-card {
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .department-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .department-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .department-card p {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('index') }}" class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                 alt="SIRTE MEDICAL Logo" class="site-logo">
+            <span class="logo">SIRTE MEDICAL</span>
+        </a>
+
+        <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+            </ul>
+
+        <div class="nav-buttons">
+
+            {% if session.get("username") %}
+                <a href="{{ url_for('logout') }}" class="nav-button">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-button">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}" class="nav-button">
+                    Register
+                </a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+</header>
+
+<section class="page-heading">
+    <h1>Our Medical Departments</h1>
+    <p>Explore our medical specialties and healthcare services.</p>
+</section>
+
+<section class="departments-container">
+
+    {% for department in departments %}
+
+    <div class="department-card">
+
+        <img
+    src="{{ url_for('static', filename='images/' + department.image) }}"
+    alt="{{ department.name }}"
+    class="department-image"
+>
+
+        <h2>{{ department.name }}</h2>
+
+        <p>{{ department.description }}</p>
+
+        <a href="{{ url_for('department_details', department_id=department.id) }}"
+           class="secondary-button">
+            Explore Department
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <p>No departments available at the moment.</p>
+
+    {% endfor %}
+
+</section>
+
+<footer>
+    <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
