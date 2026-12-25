@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | SIRTE MEDICAL</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.register-extra{display:none}.register-extra.active{display:block}
+.auth-card select,.auth-card input{width:100%;box-sizing:border-box;margin:7px 0 14px}
+.register-note{font-size:13px;color:#718394;line-height:1.5;margin:-4px 0 14px}
+</style>
+</head>
+<body>
+<header><nav class="navbar">
+<a href="{{ url_for('index') }}" class="logo-container">
+  <img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo">
+  <span class="logo">SIRTE MEDICAL</span></a>
+<ul class="nav-links"><li><a href="{{ url_for('index') }}">Home</a></li></ul>
+<div class="nav-buttons"><a href="{{ url_for('login') }}" class="nav-button">Login</a></div>
+</nav></header>
+<section class="auth-container">
+  <div class="auth-card">
+    <div class="auth-icon">✚</div>
+    <h1>Create Account</h1>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash-container">
+  {% for message in messages %}<div class="flash-message">
+  {{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<form method="POST" action="{{ url_for('register') }}">
+<label>Account Type</label><select name="account_type" id="account_type">
+  <option value="patient">Patient</option><option value="doctor">Doctor</option>
+  <option value="staff">Hospital Staff</option></select>
+<div id="credentials-field">
+<label>Username</label>
+<input type="text" name="username" id="username" placeholder="Choose a username" autocomplete="username" required>
+<label>Email Address</label>
+<input type="email" name="email" id="email" placeholder="Enter your email address" autocomplete="email" required>
+<p class="register-note">Enter both a username and an email address</p>
+</div>
+<div id="code-field" class="register-extra">
+  <label>Hospital Unique Code</label>
+  <input type="text" name="login_code" id="login_code" placeholder="Enter your hospital code">
+  </div>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Create a password" minlength="6" required>
+<button type="submit" class="primary-button">Create Account</button>
+</form><p class="auth-footer">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div></section><footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+<script>
+const typeSelect = document.getElementById('account_type');
+const codeField = document.getElementById('code-field');
+const staffField = document.getElementById('staff-name-field');
+const codeInput = document.getElementById('login_code');
+function updateFields() {
+  const type = typeSelect.value;
+  const needsCode = type === 'doctor' || type === 'staff';
+  codeField.classList.toggle('active', needsCode);
+  staffField.classList.toggle('active', type === 'staff');
+  codeInput.required = needsCode;
+  staffName.required = type === 'staff';
+}
+typeSelect.addEventListener('change', updateFields);
+updateFields();
+</script>
+</body></html>
