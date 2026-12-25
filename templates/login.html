@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                {% if session.get("username") %}
+                    <a href="{{ url_for('logout') }}" class="nav-button">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-button">Login</a>
+                    <a href="{{ url_for('register') }}" class="nav-button">Register</a>
+                {% endif %}
+            </div>
+
+        </nav>
+    </header>
+
+    <section class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">✚</div>
+
+            <h1>Welcome Back</h1>
+
+            <p class="auth-description">
+                Login to your SIRTE MEDICAL account.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for message in messages %}
+                            <div class="flash-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label>Account Type</label>
+                <select name="account_type" id="account_type" required>
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="staff">Hospital Staff</option>
+                </select>
+
+                <label>Username or Email</label>
+                <input type="text" name="identifier" id="identifier"
+                       placeholder="Enter your username or email" autocomplete="username" required>
+
+                <div id="unique-code-field" class="login-code-field" style="display:none;">
+                    <label>Hospital Unique Code</label>
+                    <input type="text" name="login_code" id="login_code"
+                           placeholder="Enter your doctor/staff code" autocomplete="off">
+                </div>
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+               Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+<script>
+    const accountType = document.getElementById('account_type');
+    const codeField = document.getElementById('unique-code-field');
+    const codeInput = document.getElementById('login_code');
+    function updateLoginFields() {
+        const needsCode = accountType.value === 'doctor' || accountType.value === 'staff';
+        codeField.style.display = needsCode ? 'block' : 'none';
+        codeInput.required = needsCode;
+    }
+    accountType.addEventListener('change', updateLoginFields);
+    updateLoginFields();
+</script>
+</body>
+</html>
