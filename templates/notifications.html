@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Notifications | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo-container" href="{{ url_for('index') }}">
+                <img class="site-logo" src="{{ url_for('static',filename='images/logo.png.jpg') }}">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('medical_records') }}">Medical Records</a></li>
+                <li><a href="{{ url_for('patient_profile') }}">My Profile</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a class="nav-button" href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </nav>
+    </header>
+    <main class="feature-page">
+        <div class="page-heading">
+            <h1>Notifications Center</h1>
+            <p>Recent appointment updates and requests.</p></div>
+            <div class="notification-list">{% for n in items %}
+                <article class="notification-card">
+                    <span class="status-pill status-{{ n.status|lower }}">{{ n.status }}</span>
+                    <h3>{{ n.message }}</h3>
+                    <p>{{ n.code }} · {{ n.date }} at {{ n.time }}</p></article>
+                    {% else %}<div class="empty-state">You're all caught up. No notifications yet.</div>{% endfor %}</div></main>
+<div class="dashboard-return-wrap">
+    <a class="dashboard-return-button" href="{{ url_for('dashboard') if role == 'patient' else (url_for('doctor_dashboard') if role == 'doctor' else url_for('staff_dashboard')) }}">← Back to Home</a></div>
+</body></html>
