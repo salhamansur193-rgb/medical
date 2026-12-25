@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="{{ url_for('login') }}" class="nav-button">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-button">Register</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <section class="page-heading">
+
+        <h1>About SIRTE MEDICAL</h1>
+
+        <p>Providing quality healthcare for a healthier community.</p>
+
+    </section>
+
+    <section class="about-container">
+
+        <div class="about-content">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                SIRTE MEDICAL is an online hospital platform
+                designed to make healthcare services easier
+                and more accessible for everyone.
+            </p>
+
+            <p>
+                Our website allows patients to explore medical
+                departments, view doctors, and book appointments
+                online without the need for complicated procedures.
+            </p>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to provide an easy and convenient
+                way for patients to access healthcare services
+                and manage their medical appointments.
+            </p>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                We aim to improve the healthcare experience
+                through technology and create a simple,
+                reliable, and accessible online medical platform.
+            </p>
+
+            <h2>Our Goals</h2>
+
+            <ul>
+                <li>Make online appointment booking easier.</li>
+                <li>Help patients find suitable doctors.</li>
+                <li>Provide information about medical departments.</li>
+                <li>Improve communication between patients and hospital staff.</li>
+                <li>Save patients time and effort.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
