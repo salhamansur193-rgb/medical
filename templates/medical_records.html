@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Medical Records | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo-container" href="{{ url_for('index') }}">
+                <img class="site-logo" src="{{ url_for('static',filename='images/logo.png.jpg') }}">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a><ul class="nav-links">
+                <li>
+            <a href="{{ url_for('dashboard') if role=='patient' else (url_for('doctor_dashboard') if role=='doctor' else url_for('staff_dashboard')) }}">Home</a></li>
+            <li><a href="{{ url_for('notifications') }}">Notifications</a></li></ul>
+            <div class="nav-buttons"><a class="nav-button" href="{{ url_for('logout') }}">Logout</a></div></nav>
+        </header>
+        <main class="feature-page">
+            <div class="page-heading">
+                <h1>Medical Records</h1>
+                <p>Secure visit history, diagnoses and prescriptions.</p></div>
+                {% if role=='doctor' %}
+                <p class="info-banner">You can review and update medical records for your patients. New records are created from accepted appointments.</p>
+                {% endif %}<div class="feature-grid">{% for r in records %}
+                    <article class="feature-card"><div class="card-topline">
+                        <span class="status-pill">{{ r.date }}</span>
+                        <span class="muted">Record #{{ r.id }}</span></div>
+                        {% if role!='patient' %}<h3>{{ r.patient_name }}</h3>
+                        {% endif %}<p><b>Doctor:</b> {{ r.doctor_name }}</p>
+                        <p><b>Diagnosis:</b> {{ r.diagnosis }}</p>
+                        <p><b>Doctor's Notes:</b> {{ r.notes or 'No additional notes' }}</p>
+                        <div class="prescription"><b>Prescription</b>
+                            <p>{{ r.prescription or 'No prescription recorded' }}</p></div>
+                            {% if role=='doctor' %}
+                            <div class="record-actions">
+                                <a class="table-action" href="{{ url_for('edit_medical_record', record_id=r.id) }}">Edit Medical Record</a></div>
+                                {% elif role=='staff' %}<span class="record-readonly-label">Staff access · View only</span>
+                                {% endif %}</article>{% else %}<div class="empty-state">No medical records are available yet.</div>{% endfor %}</div></main>
+
+<footer>© 2026 SIRTE MEDICAL. All Rights Reserved.</footer></body></html>
