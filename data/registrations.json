@@ -1,0 +1,48 @@
+[
+    {
+        "code": "DOC0001",
+        "role": "doctor",
+        "doctor_id": 1,
+        "used": true
+    },
+    {
+        "code": "DOC0002",
+        "role": "doctor",
+        "doctor_id": 2,
+        "used": false
+    },
+    {
+        "code": "DOC0003",
+        "role": "doctor",
+        "doctor_id": 3,
+        "used": false
+    },
+    {
+        "code": "DOC0004",
+        "role": "doctor",
+        "doctor_id": 4,
+        "used": false
+    },
+    {
+        "code": "DOC0005",
+        "role": "doctor",
+        "doctor_id": 5,
+        "used": false
+    },
+    {
+        "code": "DOC0006",
+        "role": "doctor",
+        "doctor_id": 6,
+        "used": false
+    },
+    {
+        "code": "STF0002",
+        "role": "staff",
+        "used": false
+    },
+    {
+        "code": "STF0003",
+        "role": "staff",
+        "used": false
+    }
+]
