@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Search | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><nav class="navbar">
+    <a href="{{ url_for('staff_dashboard') }}" class="logo-container">
+        <img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo">
+        <span class="logo">SIRTE MEDICAL</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('staff_dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('staff_appointments') }}">Appointments</a></li>
+        <li><a href="{{ url_for('admin_patients') }}">Patients</a></li>
+        <li><a href="{{ url_for('admin_accounts') }}">Manage Accounts</a></li>
+    <li><a href="{{ url_for('staff_reports') }}">Reports</a></li><li><a href="{{ url_for('medical_records') }}">Medical Records</a></li></ul>
+    <div class="nav-buttons"><a href="{{ url_for('logout') }}" class="nav-button">Logout</a></div>
+</nav></header>
+<section class="page-heading"><h1>Patient Search</h1><p>Find a registered patient using their name, phone number, or email.</p></section>
+<section class="appointments-container">
+    <form method="GET" action="{{ url_for('staff_patients') }}" class="search-form">
+        <input type="text" name="q" value="{{ search_term }}" placeholder="Enter patient name, phone, or email" required>
+        <button type="submit" class="primary-button">Search</button>
+    </form>
+    {% if search_term %}
+        <h2>Search Results</h2>
+        <p>Results found: {{ patients|length }}</p>
+        <div class="appointments-table-wrapper"><table class="appointments-table">
+            <thead><tr><th>Patient Name</th><th>Phone Number</th><th>Email Address</th></tr></thead>
+            <tbody>
+            {% for patient in patients %}
+                <tr><td>{{ patient.get('name', 'Unknown') }}</td><td>{{ patient.get('phone', 'Not provided') }}</td><td>{{ patient.get('email', 'Not provided') }}</td></tr>
+            {% else %}
+                <tr><td colspan="3">No matching patients found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table></div>
+    {% endif %}
+    <p class="staff-back-link"><a href="{{ url_for('staff_dashboard') }}" class="secondary-button">Back to Home</a></p>
+</section>
+
+<div class="dashboard-return-wrap"><a class="dashboard-return-button" href="{{ url_for('staff_dashboard') }}">← Back to Home</a></div>
+<footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+</body></html>
