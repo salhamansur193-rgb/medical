@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Home | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin') }}">Home</a></li>
+                <li><a href="{{ url_for('admin_appointments') }}">Appointments</a></li>
+                <li><a href="{{ url_for('admin_patients') }}">Patients</a></li>
+                <li><a href="{{ url_for('admin_accounts') }}">Hospital Accounts</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+        </nav>
+    </header>
+
+    <section class="dashboard-container">
+
+        <div class="dashboard-welcome">
+
+            <h1>Welcome, {{ username }}!</h1>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for message in messages %}
+                            <div class="flash-message">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <p>
+                Manage hospital accounts, patient records, and hospital activities.
+            </p>
+
+        </div>
+
+        <div class="dashboard-cards">
+
+            <!-- Appointments -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">📅</div>
+
+                <h2>Appointments</h2>
+
+                <p>
+                    Monitor patient appointment requests.
+                </p>
+
+                <a href="{{ url_for('admin_appointments') }}">
+                    View Appointments
+                </a>
+
+            </div>
+
+            <!-- Hospital Accounts -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">👨‍⚕️</div>
+
+                <h2>Hospital Accounts</h2>
+
+                <p>Create login accounts for doctors and hospital staff.</p>
+
+                <a href="{{ url_for('admin_accounts') }}">Manage Accounts</a>
+
+            </div>
+
+            <!-- Patients -->
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-icon">👥</div>
+
+                <h2>Patients</h2>
+
+                <p>
+                    View registered patient information.
+                </p>
+
+                <a href="{{ url_for('admin_patients') }}">View Patients</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
