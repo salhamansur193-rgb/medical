@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ department.name }} | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .department-details {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .department-info {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .department-info .big-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .department-info h1 {
+            margin-bottom: 15px;
+        }
+
+        .doctors-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .department-doctors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .doctor-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .doctor-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .doctor-card p {
+            margin: 8px 0;
+        }
+
+        .doctor-card .nav-button {
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .no-doctors {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('index') }}" class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                 alt="SIRTE MEDICAL Logo" class="site-logo">
+            <span class="logo">SIRTE MEDICAL</span>
+        </a>
+
+        <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+            </ul>
+
+        <div class="nav-buttons">
+
+            {% if session.get("username") %}
+                <a href="{{ url_for('logout') }}" class="nav-button">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-button">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}" class="nav-button">
+                    Register
+                </a>
+            {% endif %}
+
+        </div>
+
+    </nav>
+</header>
+
+<section class="department-details">
+
+    <div class="department-info">
+
+        <img
+    src="{{ url_for('static', filename='images/' + department.image) }}"
+    alt="{{ department.name }}"
+    class="department-detail-image"
+>
+
+        <h1>{{ department.name }} Department</h1>
+
+        <p>{{ department.description }}</p>
+
+    </div>
+
+    <h2 class="doctors-title">Doctors in This Department</h2>
+
+    <div class="department-doctors">
+
+        {% for doctor in doctors %}
+
+        <div class="doctor-card">
+
+            <h3>{{ doctor.name }}</h3>
+
+            <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+
+            <p>
+                <strong>Experience:</strong>
+                {{ doctor.experience }} years
+            </p>
+
+            <p>
+                <strong>Working Days:</strong>
+                {{ doctor.working_days | join(", ") }}
+            </p>
+
+            <p>
+                <strong>Working Hours:</strong>
+                {{ doctor.working_hours }}
+            </p>
+
+            <p>
+                <strong>Availability:</strong>
+                {% if doctor.available %}
+                    <span style="color: green;">Available</span>
+                {% else %}
+                    <span style="color: red;">Not Available</span>
+                {% endif %}
+            </p>
+
+            {% if doctor.available %}
+                <a href="{{ url_for('booking') }}" class="nav-button">
+                    Book Appointment
+                </a>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-doctors">
+            <h3>No Doctors Available</h3>
+            <p>There are currently no doctors in this department.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{{ url_for('departments') }}" class="secondary-button back-link">
+        Back to Departments
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
