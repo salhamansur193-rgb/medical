@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+            </ul>
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+            
+        </nav>
+    </header>
+
+
+    <section class="page-heading">
+
+        <h1>Contact Us</h1>
+
+        <p>We are here to help. Get in touch with us.</p>
+
+    </section>
+
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                If you have any questions or need assistance,
+                please send us a message using the contact form.
+            </p>
+
+            <div class="contact-details">
+
+                <p><strong>Hospital:</strong> SIRTE MEDICAL</p>
+
+                <p><strong>Location:</strong> Sirte, Libya</p>
+
+                <p><strong>Email:</strong> info@sirtemedical.com</p>
+
+                <p><strong>Working Hours:</strong> Sunday - Thursday</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-form">
+
+            <h2>Send Us a Message</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('contact') }}" method="POST">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="subject">Subject</label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter message subject"
+                    required
+                >
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="nav-button">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
