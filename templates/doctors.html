@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+        </nav>
+    </header>
+
+    <section class="page-heading">
+        <h1>Meet Our Doctors</h1>
+        <p>Our professional medical team is here to care for you.</p>
+    </section>
+
+    <section class="doctors-container">
+
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+
+            <img
+                src="{{ url_for('static', filename='images/doctor' ~ doctor.id ~ '.jpg') }}"
+                alt="{{ doctor.name }}"
+            >
+
+            <div class="doctor-info">
+                <h2>{{ doctor.name }}</h2>
+                <p class="specialty">{{ doctor.specialty }}</p>
+                <p>Experience: {{ doctor.experience }} years</p>
+                <p>Working Days: {{ doctor.working_days | join(', ') }}</p>
+                <p>Working Hours: {{ doctor.working_hours }}</p>
+
+                <a href="{{ url_for('booking') }}" class="primary-button">
+                    Book Appointment
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
