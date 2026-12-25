@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Reports | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+    <main class="feature-page">
+        <a class="back-link" href="{{ url_for('staff_dashboard') }}">← Home</a>
+        <div class="page-heading">
+            <h1>Hospital Reports</h1>
+            <p>Overview of appointment activity and collected payments.</p>
+        </div>
+        <div class="stats-grid">
+            {% for label,value in [('Total Appointments',total),('Pending',pending),('Accepted',accepted),('Rejected',rejected),('Cancelled',cancelled)] %}
+                <article class="stat-card">
+                    <span>{{ label }}</span>
+                    <strong>{{ value }}</strong>
+                </article>
+            {% endfor %}
+            <article class="stat-card highlight-stat">
+                <span>Recorded Payments</span>
+                <strong>{{ '%.2f'|format(revenue) }} LYD</strong>
+            </article>
+        </div>
+        <p class="info-banner">
+            Payment totals include appointments marked Paid in this educational project. Online payments are simulated and are not connected to a bank.
+        </p>
+    </main>
+</body>
+</html>
