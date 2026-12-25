@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Appointments | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('admin') }}">Home</a></li>
+                <li><a href="{{ url_for('admin_appointments') }}">Appointments</a></li>
+                <li><a href="{{ url_for('admin_patients') }}">Patients</a></li>
+                <li><a href="{{ url_for('admin_accounts') }}">Hospital Accounts</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+        </nav>
+    </header>
+
+    <section class="page-heading">
+
+        <h1>Hospital Appointments</h1>
+
+        <p>View and monitor all patient appointment requests.</p>
+
+    </section>
+
+    <section class="appointments-container">
+
+        {% if appointments %}
+
+        <div class="appointments-table-wrapper">
+
+            <table class="appointments-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+
+                        <td>{{ appointment.id }}</td>
+                        <td>{{ appointment.patient_name }}</td>
+                        <td>{{ appointment.patient_phone }}</td>
+                        <td>{{ appointment.doctor_name }}</td>
+                        <td>{{ appointment.department_name }}</td>
+                        <td>{{ appointment.date }}</td>
+                        <td>{{ appointment.time }}</td>
+                        <td>{{ appointment.reason }}</td>
+
+                        <td>
+                            <span class="appointment-status">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+
+                        <td class="appointment-actions">
+
+<span>Doctor decides</span>
+
+                            <form
+                                action="{{ url_for('update_appointment', appointment_id=appointment.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+
+                                <button type="submit" name="action" value="delete"
+                                        class="action-btn delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-appointments">
+            <h2>No Appointments Found</h2>
+            <p>There are currently no appointment requests.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
