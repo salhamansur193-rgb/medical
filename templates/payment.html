@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payment | SIRTE MEDICAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;background:linear-gradient(135deg,#f3f6fa 0%,#e8eef5 100%);color:#203548;font-family:Arial,sans-serif}
+        .payment-shell{width:min(100% - 28px,760px);margin:38px auto 46px}
+        .payment-top{text-align:center;margin-bottom:22px}
+        .payment-brand{display:inline-flex;align-items:center;gap:10px;color:#173d58;font-weight:800;letter-spacing:1.5px;font-size:17px}
+        .payment-brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
+        .payment-top h1{font-size:29px;margin:15px 0 7px;color:#173d58}
+        .payment-top p{margin:0;color:#718394}
+        .payment-card{background:#fff;border:1px solid #e1e8ef;border-radius:22px;overflow:hidden;box-shadow:0 20px 55px rgba(22,54,79,.13)}
+        .payment-summary{padding:24px 28px;background:linear-gradient(120deg,#153b57,#246482);color:#fff;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}
+        .summary-label{font-size:12px;color:#c7dce8;margin-bottom:7px}
+        .appointment-number{font-size:15px;font-weight:700;letter-spacing:.5px;overflow-wrap:anywhere}
+        .amount{text-align:right;font-size:29px;font-weight:800;white-space:nowrap}
+        .amount small{display:block;font-size:11px;font-weight:500;color:#d3e4ed;margin-top:4px}
+        .payment-content{padding:28px}
+        .section-heading{font-size:17px;font-weight:750;color:#23445d;margin:0 0 18px}
+        .card-preview{position:relative;max-width:390px;min-height:205px;margin:0 auto 25px;padding:22px 24px;border-radius:17px;color:white;background:linear-gradient(135deg,#102f49,#1e5976 65%,#2c7890);box-shadow:0 13px 25px rgba(18,55,79,.22);overflow:hidden}
+        .card-preview:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-65px;top:-85px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+        .card-preview-top,.card-preview-number,.card-preview-bottom{position:relative;z-index:1}
+        .card-preview-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d5e6ef}
+        .chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#d8c89c,#f2e4bd);opacity:.95}
+        .card-preview-number{font-size:20px;letter-spacing:2px;margin:30px 0 23px;white-space:nowrap}
+        .card-preview-bottom{display:flex;justify-content:space-between;gap:10px;font-size:10px;text-transform:uppercase;color:#d5e6ef}
+        .card-preview-bottom strong{display:block;font-size:12px;color:#fff;margin-top:5px;font-weight:600}
+        .field{margin:0 0 17px}
+        .field label{display:block;font-size:13px;font-weight:700;color:#29465b;margin:0 0 8px}
+        .field input{display:block;width:100%;height:48px;padding:0 14px;border:1px solid #d5dfe7;border-radius:10px;background:#fbfdff;color:#243d50;font-size:15px;letter-spacing:.2px;outline:none;transition:border-color .2s,box-shadow .2s}
+        .field input:focus{border-color:#397c9e;box-shadow:0 0 0 3px rgba(57,124,158,.12)}
+        #card_number{letter-spacing:1.2px;font-variant-numeric:tabular-nums}
+        .field-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+        .pay-button{width:100%;height:51px;margin-top:5px;border:0;border-radius:11px;background:linear-gradient(100deg,#173f5b,#246b88);color:#fff;font-size:16px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px rgba(23,63,91,.18)}
+        .pay-button:hover{filter:brightness(1.06)}
+        .payment-flash{text-align:center;margin:0 0 17px;padding:11px 14px;border-radius:9px;background:#fff0f0;color:#a22;font-size:14px}
+        .trust-note{text-align:center;color:#718394;font-size:12px;line-height:1.6;margin:17px 8px 0}
+        .trust-note span{display:block;color:#8b641b;margin-top:5px}
+        .back-link{display:block;text-align:center;margin-top:18px;color:#315e78;text-decoration:none;font-size:14px;font-weight:650}
+        @media(max-width:560px){.payment-shell{margin:20px auto 30px}.payment-top h1{font-size:25px}.payment-content{padding:21px 17px}.payment-summary{padding:20px;grid-template-columns:1fr}.amount{text-align:left;font-size:26px}.card-preview{min-height:185px;padding:19px}.card-preview-number{font-size:17px;letter-spacing:1.5px;margin:27px 0 20px}.field-row{gap:10px}}
+    </style>
+</head>
+<body>
+<header><nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo-container"><img src="{{ url_for('static', filename='images/logo.png.jpg') }}" alt="SIRTE MEDICAL Logo" class="site-logo"><span class="logo">SIRTE MEDICAL</span></a>
+    <div class="nav-buttons"><a href="{{ url_for('patient_appointments') }}" class="nav-button">My Appointments</a></div>
+</nav></header>
+<main class="payment-shell">
+    <div class="payment-top">
+        <div class="payment-brand">SIRTE MEDICAL</div>
+        <h1>Card Payment</h1>
+        <p>Enter your card details to complete the appointment payment.</p>
+    </div>
+    <section class="payment-card">
+        <div class="payment-summary">
+            <div><div class="summary-label">APPOINTMENT NUMBER</div><div class="appointment-number">{{ appointment.appointment_code }}</div></div>
+            <div class="amount">50.00 LYD<small>Consultation fee</small></div>
+        </div>
+        <div class="payment-content">
+            <h2 class="section-heading">Card Information</h2>
+            <div class="card-preview" aria-hidden="true">
+                <div class="card-preview-top"><span>SIRTE MEDICAL</span><span class="chip"></span></div>
+                <div class="card-preview-number" id="card_preview_number">•••• •••• •••• ••••</div>
+                <div class="card-preview-bottom"><div>CARDHOLDER<strong id="card_preview_name">YOUR NAME</strong></div><div>EXPIRES<strong id="card_preview_expiry">MM/YY</strong></div></div>
+            </div>
+            {% with messages = get_flashed_messages() %}{% if messages %}{% for message in messages %}<p class="payment-flash" role="alert">{{ message }}</p>{% endfor %}{% endif %}{% endwith %}
+            <form method="POST" id="payment_form" autocomplete="off">
+                <div class="field"><label for="cardholder">Cardholder Name</label><input id="cardholder" name="cardholder" type="text" placeholder="Name on card" maxlength="60" required></div>
+                <div class="field"><label for="card_number">Card Number</label><input id="card_number" name="card_number" type="text" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000" required></div>
+                <div class="field-row">
+                    <div class="field"><label for="expiry">Expiry Date</label><input id="expiry" name="expiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5" required></div>
+                    <div class="field"><label for="cvv">Security Code</label><input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="3" placeholder="123" required></div>
+                </div>
+                <button type="submit" class="pay-button">Pay 50.00 LYD</button>
+            </form>
+        </div>
+    </section>
+    <a class="back-link" href="{{ url_for('patient_appointments') }}">← Back to My Appointments</a>
+</main>
+<footer><p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p></footer>
+<script>
+(function () {
+    const numberInput = document.getElementById('card_number');
+    const nameInput = document.getElementById('cardholder');
+    const expiryInput = document.getElementById('expiry');
+    const numberPreview = document.getElementById('card_preview_number');
+    const namePreview = document.getElementById('card_preview_name');
+    const expiryPreview = document.getElementById('card_preview_expiry');
+
+    numberInput.addEventListener('input', function () {
+        const digits = this.value.replace(/\D/g, '').slice(0, 16);
+        const formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        this.value = formatted;
+        numberPreview.textContent = formatted || '•••• •••• •••• ••••';
+    });
+    nameInput.addEventListener('input', function () {
+        namePreview.textContent = this.value.trim().toUpperCase() || 'YOUR NAME';
+    });
+    expiryInput.addEventListener('input', function () {
+        const digits = this.value.replace(/\D/g, '').slice(0, 4);
+        this.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+        expiryPreview.textContent = this.value || 'MM/YY';
+    });
+})();
+</script>
+</body>
+</html>
