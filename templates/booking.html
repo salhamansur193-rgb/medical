@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | SIRTE MEDICAL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png.jpg') }}"
+                     alt="SIRTE MEDICAL Logo" class="site-logo">
+                <span class="logo">SIRTE MEDICAL</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+                <li><a href="{{ url_for('doctors') }}">Doctors</a></li>
+                <li><a href="{{ url_for('departments') }}">Departments</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('patient_appointments') }}">My Appointments</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+    {% if session.get("username") %}
+
+        <a href="{{ url_for('logout') }}" class="nav-button">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-button">
+            Login
+        </a>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+        </nav>
+    </header>
+
+    <section class="page-heading">
+
+        <h1>Book Your Appointment</h1>
+
+        <p>Fill in the form below to request your medical appointment.</p>
+
+    </section>
+
+    <section class="booking-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                        <div class="flash-message {% if 'error' in message|lower or 'not available' in message|lower or 'already been booked' in message|lower %}flash-error{% endif %}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('booking') }}" class="booking-form">
+
+            <h2>Patient Information</h2>
+
+            <label>Full Name</label>
+            <input type="text" name="patient_name" value="{{ form_data.get('patient_name', '') if form_data else '' }}" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="patient_phone" value="{{ form_data.get('patient_phone', '') if form_data else '' }}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="patient_email" value="{{ form_data.get('patient_email', '') if form_data else '' }}" required>
+
+            <h2>Appointment Information</h2>
+
+            <label>Medical Department</label>
+
+            <select name="department_id" required>
+                <option value="">Select Department</option>
+
+                {% for department in departments %}
+                <option value="{{ department.id }}" data-department-name="{{ department.name|lower }}" {% if form_data and form_data.get('department_id') == department.id|string %}selected{% endif %}>
+                    {{ department.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Choose Doctor</label>
+
+            <select name="doctor_id" required>
+                <option value="">Select Doctor</option>
+
+                {% for doctor in doctors %}
+                <option value="{{ doctor.id }}" data-specialty="{{ doctor.specialty|lower }}" data-days="{{ doctor.working_days|join(', ') }}" data-hours="{{ doctor.working_hours }}" {% if form_data and form_data.get('doctor_id') == doctor.id|string %}selected{% endif %}>
+                    {{ doctor.name }} - {{ doctor.specialty }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <div id="doctor-schedule-note" class="doctor-schedule-note">Choose a doctor to view their working days and hours.</div>
+
+            <label>Appointment Date</label>
+            <input type="date" name="date" value="{{ form_data.get('date', '') if form_data else '' }}" required>
+
+            <label>Appointment Time</label>
+            <input type="time" name="time" value="{{ form_data.get('time', '') if form_data else '' }}" required>
+
+            <label>Reason for Visit</label>
+            <textarea name="reason" rows="4" required>{{ form_data.get('reason', '') if form_data else '' }}</textarea>
+
+            <h2>Payment Information</h2>
+            <p class="payment-price-note">Consultation Fee: <strong>50 LYD</strong></p>
+            <label for="payment_method">Choose Payment Method</label>
+            <select name="payment_method" id="payment_method" required>
+                <option value="cash" {% if not form_data or form_data.get('payment_method', 'cash') == 'cash' %}selected{% endif %}>Cash - Pay at the hospital</option>
+                <option value="online" {% if form_data and form_data.get('payment_method') == 'online' %}selected{% endif %}>Electronic Payment</option>
+            </select>
+
+            <button type="submit" class="primary-button">
+                Submit Appointment
+            </button>
+
+        </form>
+
+    </section>
+
+    <script>
+        const departmentSelect = document.querySelector('select[name="department_id"]');
+        const doctorSelect = document.querySelector('select[name="doctor_id"]');
+        const scheduleNote = document.getElementById('doctor-schedule-note');
+
+        function updateSchedule() {
+            const selected = doctorSelect.options[doctorSelect.selectedIndex];
+            if (!selected || !selected.value || selected.disabled) {
+                scheduleNote.textContent = 'Choose a department, then select a doctor from that department.';
+                return;
+            }
+            scheduleNote.textContent = 'Working days: ' + selected.dataset.days + ' | Working hours: ' + selected.dataset.hours;
+        }
+
+        function filterDoctors() {
+            const departmentOption = departmentSelect.options[departmentSelect.selectedIndex];
+            const departmentName = departmentOption ? (departmentOption.dataset.departmentName || '') : '';
+            let selectedDoctorStillValid = false;
+            Array.from(doctorSelect.options).forEach(function (option, index) {
+                if (index === 0) return;
+                const matches = departmentName && option.dataset.specialty === departmentName;
+                option.hidden = !matches;
+                option.disabled = !matches;
+                if (matches && option.value === doctorSelect.value) selectedDoctorStillValid = true;
+            });
+            if (!selectedDoctorStillValid) doctorSelect.value = '';
+            updateSchedule();
+        }
+
+        departmentSelect.addEventListener('change', filterDoctors);
+        doctorSelect.addEventListener('change', updateSchedule);
+        filterDoctors();
+    </script>
+
+    <footer>
+        <p>© 2026 SIRTE MEDICAL. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
