@@ -3,7 +3,7 @@
         "code": "DOC0001",
         "role": "doctor",
         "doctor_id": 1,
-        "used": true
+        "used": false
     },
     {
         "code": "DOC0002",
