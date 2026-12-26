@@ -468,7 +468,7 @@ def register():
                     flash("Please enter your full name.", "error")
                     return redirect(url_for("register"))
             code_record["used"] = True
-            save_data("registration_codes.json", codes)
+            save_data("registration.json", codes)
 
         users.append(new_user)
         save_data("users.json", users)
